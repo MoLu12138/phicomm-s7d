@@ -1,0 +1,8 @@
+{
+  "tcp_listen": ":30101",
+  "http_listen": ":8088",
+  "data_file": "/data/measurements.jsonl",
+  "height_cm": 180,
+  "coef_set": "male",
+  "strict_crc": true
+}
