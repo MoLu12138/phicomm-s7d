@@ -37,6 +37,24 @@ Phicomm（斐讯）是其相应权利人的商标。**_本项目为独立的非�
   <!-- 再写两行 -->
 </table>
 
+## 使用 Docker 部署（含飞牛 NAS）
+
+Docker Compose 会在构建时按目标平台编译静态程序。飞牛 x86_64 可直接构建运行；也支持 `linux/arm64`。
+
+1. 克隆本仓库并进入项目目录。
+2. 复制 `docker/config.example.json` 为 `docker/config.json`，按实际情况修改身高和系数。该本地配置已加入 `.gitignore`，不会随普通 Git 提交上传。
+3. 运行：
+
+   ```sh
+   docker compose up -d --build
+   ```
+
+4. 浏览器访问 `http://<飞牛的局域网 IP>:8088/`。查看日志：`docker compose logs -f phicomm-s7d`。
+
+Compose 会将 TCP `30101` 和 HTTP `8088` 映射到飞牛，并把测量数据保存在名为 `phicomm-s7d-data` 的 Docker 卷中。执行 `docker compose down` 会保留数据；`docker compose down -v` 会删除该数据卷。
+
+容器只运行本地服务，不会更改路由器。要让 S7 把云端 TCP `30101` 流量转到飞牛，还需在 OpenWrt 上配置防火墙重定向；本仓库的 `openwrt-firewall-setup.sh` 可用于这一步，脚本中的服务端地址应填写飞牛的局域网 IP。仪表盘没有登录保护，不要将 `8088` 端口直接暴露到公网。
+
 ## 部署到 OpenWrt / ImmortalWrt
 
 开始前，S7 必须已经通过原有方式完成 Wi-Fi 配网，并且能够正常接入局域网。本项目
