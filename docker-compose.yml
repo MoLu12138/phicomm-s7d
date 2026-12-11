@@ -1,0 +1,28 @@
+services:
+  phicomm-s7d:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: phicomm-s7d:local
+    container_name: phicomm-s7d
+    restart: unless-stopped
+    ports:
+      - "30101:30101/tcp"
+      - "8088:8088/tcp"
+    configs:
+      - source: phicomm-s7d-config
+        target: /etc/phicom-s7/config.json
+    volumes:
+      - phicomm-s7d-data:/data
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+configs:
+  phicomm-s7d-config:
+    file: ./docker/config.json
+
+volumes:
+  phicomm-s7d-data:
