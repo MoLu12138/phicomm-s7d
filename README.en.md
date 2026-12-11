@@ -34,6 +34,24 @@ Phicomm is a trademark of its respective owner. **_This project is an independen
 <!-- Add two more rows -->
 </table>
 
+## Deploy with Docker (including FnOS)
+
+Docker Compose builds a static binary for the target platform. FnOS on x86_64 can build and run it directly; `linux/arm64` is also supported.
+
+1. Clone this repository and enter the project directory.
+2. Copy `docker/config.example.json` to `docker/config.json` and adjust the height and coefficient set for your setup. The local config is listed in `.gitignore` and is not included in normal Git commits.
+3. Run:
+
+   ```sh
+   docker compose up -d --build
+   ```
+
+4. Open `http://<FnOS-LAN-IP>:8088/` in a browser. Follow logs with `docker compose logs -f phicomm-s7d`.
+
+Compose maps TCP `30101` and HTTP `8088` to FnOS and stores measurements in the named Docker volume `phicomm-s7d-data`. `docker compose down` keeps the data; `docker compose down -v` removes the volume.
+
+The container only runs the local service and does not change router settings. To send the S7's cloud TCP `30101` traffic to FnOS, configure a firewall redirect on OpenWrt. The included `openwrt-firewall-setup.sh` can do this; enter the FnOS LAN IP as the server address. The dashboard has no login protection, so do not expose port `8088` directly to the Internet.
+
 ## Deploying on OpenWrt / ImmortalWrt
 
 Before starting, the S7 must already have been configured for Wi-Fi using the original provisioning method and be able to connect to the local network normally. This project only takes over cloud communication after Wi-Fi provisioning is complete; it does not implement the scale's initial setup process.
