@@ -1,0 +1,8 @@
+.git
+.gitignore
+**/config.json
+data/
+dist/
+*.jsonl
+phicomm-s7d
+phicomm-s7d-linux-*
